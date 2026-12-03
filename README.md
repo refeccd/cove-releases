@@ -9,7 +9,7 @@
 ## 装之前
 
 - **Claude Code** 需已安装、已登录且可正常使用。cove 的会话使用本机的 `claude`：优先查找 `~/.local/bin/claude`，其次查找 `PATH`，也可通过环境变量 `COVE_CLAUDE_PATH` 指定。在终端中运行 `claude --version` 能输出版本号即可。
-- **Node.js**：使用「带 Node 的包」时无需准备。使用「小包」时，本机需安装 Node.js 24 或更新版本，可通过 `node --version` 查看。
+- **Node.js**：使用「带 Node 的包」时无需准备。使用「小包」时，本机需安装 Node.js 26 或更新版本，可通过 `node --version` 查看。
 - 无需安装 Go、npm，也无需下载源码。
 
 ## 安装
@@ -22,7 +22,7 @@
   curl -fsSL https://github.com/refeccd/cove-releases/releases/latest/download/install.sh | COVE_WITH_NODE=1 sh
   ```
 
-- **小包**（约 13 MB，使用本机的 Node 24 或更新版本）：
+- **小包**（约 13 MB，使用本机的 Node 26 或更新版本）：
 
   ```bash
   curl -fsSL https://github.com/refeccd/cove-releases/releases/latest/download/install.sh | sh
@@ -53,7 +53,7 @@
 - 网页上：设置 › 维护 › Cove › 更新。有新版本时按钮显示为蓝色，点击后再点击「确认更新」。旁边的「检查」立即查询一次最新版本。
 - 或重新运行上面的安装命令。
 
-更新时下载与当前安装相同类型的安装包：已安装带 Node 的包时继续下载带 Node 的包，已安装小包时继续使用本机的 Node。小包更新时本机没有 Node 24 会报错，不会自动改为大包。如需更换，运行另一条安装命令。
+更新时下载与当前安装相同类型的安装包：已安装带 Node 的包时继续下载带 Node 的包，已安装小包时继续使用本机的 Node。小包更新时本机没有 Node 26 会报错，不会自动改为大包。如需更换，运行另一条安装命令。
 
 更新会重启两个服务，页面断开几秒后自动重连。正在运行的会话不受影响，当前轮次完成后，下一条消息使用新程序。更新中途失败时，自动回滚到原来的程序。
 
@@ -104,6 +104,6 @@ rm -rf ~/.local/bin/cove ~/.local/share/cove
 - **手机无法打开**：两台设备需连接同一个 Wi‑Fi，且地址使用电脑的内网 IP。macOS 开启防火墙时，需允许 `cove` 接受传入连接。
 - **电脑也无法打开**：运行 `cove serve --status`，检查两行是否均为「运行中」，并查看 `~/.cove/logs/` 中最新的日志。
 - **7878 端口被占用**：运行 `cove serve --install --addr :7879`，访问地址中的端口随之更改。
-- **小包报错缺少 Node 24**：安装 Node 24 后重新运行 `cove serve --install`，或改用带 Node 的包。通过 nvm 安装 Node 时，需在可以调用 `node` 的终端中运行。
+- **小包报错缺少 Node 26**：安装 Node 26 后重新运行 `cove serve --install`，或改用带 Node 的包。通过 nvm 安装 Node 时，需在可以调用 `node` 的终端中运行。
 - **网页顶部的红字提示版本不匹配**：提示本机 Claude Code 版本过旧时，在维护中更新 Claude Code。提示 SDK 落后时，更新 Cove。
 - **日志**：位于 `~/.cove/logs/`，也可在网页上的 设置 › 维护 › 日志 中查看。
