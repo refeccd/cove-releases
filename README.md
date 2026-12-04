@@ -8,7 +8,7 @@
 
 ## 装之前
 
-- **Claude Code** 需已安装、已登录且可正常使用。cove 的会话使用本机的 `claude`：优先查找 `~/.local/bin/claude`，其次查找 `PATH`，也可通过环境变量 `COVE_CLAUDE_PATH` 指定。在终端中运行 `claude --version` 能输出版本号即可。
+- **Claude Code** 需已安装、已登录且可正常使用。cove 的会话使用本机的 `claude`：依次查找环境变量 `COVE_CLAUDE_PATH` 指定的路径（执行 `cove serve --install` 时已设置的，会带给后台服务）、`~/.local/bin/claude`、`PATH`。在终端中运行 `claude --version` 能输出版本号即可。
 - **Node.js**：使用「带 Node 的包」时无需准备。使用「小包」时，本机需安装 Node.js 26 或更新版本，可通过 `node --version` 查看。
 - 无需安装 Go、npm，也无需下载源码。
 
