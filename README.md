@@ -9,8 +9,8 @@ Cove 仅支持 macOS，适用于 Apple 芯片和 Intel 处理器。
 ## 安装前准备
 
 - **Claude Code、Codex**：至少需要其中一个。两个引擎默认都启用，不满足下列条件的引擎在新建会话时不可选，并写明原因。只使用其中一个时，可在「设置」首页的「引擎」中停用另一个。停用的引擎不出现在新建会话的选项、维护页和版本提醒中，安装时也不再检查。
-- **Claude Code**：使用 Claude Code 时，须已安装、已登录且可正常使用。Claude Code 会话使用本机的 `claude`，按以下顺序查找：环境变量 `COVE_CLAUDE_PATH` 指定的路径（执行 `cove serve --install` 时已设置的，会传给后台服务）、`~/.local/bin/claude`、`PATH`。在终端中运行 `claude --version` 能输出版本号即可。
-- **Codex**：使用 Codex 时，须使用本机的 `codex`，并由 Magpie 接入 Codex。按以下顺序查找 `codex`：环境变量 `COVE_CODEX_PATH` 指定的路径、`PATH`（通过 `npm install -g @openai/codex` 或 `brew install --cask codex` 安装的命令行版）、ChatGPT 桌面版自带的 `codex`。Codex 的模型服务仅支持经 Magpie 网关，在 Magpie 中为 Codex 选择模型后即可使用，无需另行登录。
+- **Claude Code**：使用 Claude Code 时，须已安装并已登录（`claude auth status` 显示已登录），或由 Magpie 接入。Claude Code 会话使用本机的 `claude`，按以下顺序查找：环境变量 `COVE_CLAUDE_PATH` 指定的路径（执行 `cove serve --install` 时已设置的，会传给后台服务）、`~/.local/bin/claude`、`PATH`。在终端中运行 `claude --version` 能输出版本号即可。
+- **Codex**：使用 Codex 时，须使用本机的 `codex`，并且已用 `codex login` 登录，或由 Magpie 接入 Codex。按以下顺序查找 `codex`：环境变量 `COVE_CODEX_PATH` 指定的路径、`PATH`（通过 `npm install -g @openai/codex` 或 `brew install --cask codex` 安装的命令行版）、ChatGPT 桌面版自带的 `codex`。由 Magpie 接入时，在 Magpie 中为 Codex 选择模型后即可使用，无需另行登录。
 - **Node.js**：使用含 Node 运行时的安装包时无需准备。使用不含 Node 运行时的安装包时，本机须安装 Node.js 26 或更高版本，可运行 `node --version` 查看。
 - 无需安装 Go、npm，也无需下载源码。
 
