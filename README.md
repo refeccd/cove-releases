@@ -107,5 +107,6 @@ rm -rf ~/.local/bin/cove ~/.local/share/cove
 - **电脑无法访问**：运行 `cove serve --status`，确认两个后台服务均为「运行中」，并查看 `~/.cove/logs/` 中最新的日志。
 - **7878 端口被占用**：运行 `cove serve --install --addr :7879`，访问地址中的端口随之更改。
 - **提示缺少 Node 26**：安装 Node 26 后重新运行安装命令，或改用含 Node 运行时的安装包。通过 nvm 安装 Node 时，须在能调用 `node` 的终端中运行安装命令。
+- **更换了本机的 Node 版本**：运行 `cove serve --install`，agentd 改用新版本。使用 Node 官方构建的版本（nvm 安装的即是）时，macOS 授予的文件夹权限保留，不再重新询问。
 - **网页顶部提示版本不匹配**：提示本机 Claude Code 或 Codex 版本过旧时，在「设置 › 维护」中更新对应的程序。提示 SDK 版本落后时，更新 Cove。
 - **日志**：位于 `~/.cove/logs/`，也可在网页的「设置 › 维护 › 日志」中查看。
