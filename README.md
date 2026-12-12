@@ -32,7 +32,7 @@ Cove 仅支持 macOS，适用于 Apple 芯片和 Intel 处理器。
 
 1. 下载与本机处理器对应的安装包，并按 `SHA256SUMS` 校验。使用不含 Node 运行时的安装包时检查本机的 Node，版本低于 Node 26 时报错退出，已安装的程序保持不变。
 2. 将 `cove` 安装到 `~/.local/bin/cove`，其余文件安装到 `~/.local/share/cove`。已安装过时，原程序移至 `~/.local/share/cove/previous` 保留，安装中途失败时自动恢复。
-3. 安装后台服务 `local.cove.agentd`（托管会话并提供网页）：登录后自动启动，异常退出后自动重启，无需 `sudo`。首次安装时 macOS 显示「后台活动」通知，说明 cove 可在后台运行，无需处理。
+3. 安装后台服务 `local.cove.server`（托管会话并提供网页）：登录后自动启动，异常退出后自动重启，无需 `sudo`。首次安装时 macOS 显示「后台活动」通知，说明 cove 可在后台运行，无需处理。
 
 `~/.local/bin` 不在 `PATH` 中时，脚本结束时给出提示。如需在终端中直接使用 `cove` 命令，请将该目录加入 `PATH`，或使用完整路径 `~/.local/bin/cove`。
 
@@ -60,10 +60,10 @@ Claude Code 同样可在「设置 › 维护」中更新，按本机的安装方
 
 ## 回退到旧版本
 
-新版本出现问题时，可回退到指定版本，版本号见 Releases：
+新版本出现问题时，可回退到指定版本，版本号见 Releases。最早可回退到 v0.32.0，更早的版本与现在的安装不兼容，安装脚本不予安装：
 
 ```bash
-curl -fsSL https://github.com/refeccd/cove-releases/releases/latest/download/install.sh | COVE_RELEASE=v0.1.0 sh
+curl -fsSL https://github.com/refeccd/cove-releases/releases/latest/download/install.sh | COVE_RELEASE=v0.32.0 sh
 ```
 
 使用含 Node 运行时的安装包时，另加 `COVE_WITH_NODE=1`。回退后，网页提示有新版本时点击「更新」，即升级到最新版本。
@@ -75,7 +75,7 @@ cove serve --uninstall
 rm -rf ~/.local/bin/cove ~/.local/share/cove
 ```
 
-会话、分组和设置保存在 `~/.cove`，卸载、更新和重新安装均不修改该目录，不再需要时请手动删除。旧版本创建过的签名证书 cove-local-codesign 已不再使用，可在「钥匙串访问」中删除。
+会话、分组和设置保存在 `~/.cove`，卸载、更新和重新安装均不修改该目录，不再需要时请手动删除。
 
 ## 命令
 
@@ -100,10 +100,10 @@ rm -rf ~/.local/bin/cove ~/.local/share/cove
 
 ## 常见问题
 
-- **手机无法访问**：两台设备须连接同一个 Wi‑Fi，且地址使用电脑的内网 IP。macOS 已开启防火墙时，须允许 agentd 所用的 `node` 接受传入连接。
+- **手机无法访问**：两台设备须连接同一个 Wi‑Fi，且地址使用电脑的内网 IP。macOS 已开启防火墙时，须允许后台服务所用的 `node` 接受传入连接。
 - **电脑无法访问**：运行 `cove serve --status`，确认后台服务为「运行中」，并查看 `~/.cove/logs/` 中最新的日志。
 - **7878 端口被占用**：运行 `cove serve --install --addr :7879`，访问地址中的端口随之更改。
 - **提示缺少 Node 26**：安装 Node 26 后重新运行安装命令，或改用含 Node 运行时的安装包。通过 nvm 安装 Node 时，须在能调用 `node` 的终端中运行安装命令。
-- **更换了本机的 Node 版本**：运行 `cove serve --install`，agentd 改用新版本。使用 Node 官方构建的版本（nvm 安装的即是）时，macOS 授予的文件夹权限保留，不再重新询问。
+- **更换了本机的 Node 版本**：运行 `cove serve --install`，后台服务改用新版本。使用 Node 官方构建的版本（nvm 安装的即是）时，macOS 授予的文件夹权限保留，不再重新询问。
 - **网页顶部提示版本不匹配**：提示本机 Claude Code 版本过旧时，在「设置 › 维护」中更新它。提示 SDK 版本落后时，更新 Cove。
 - **日志**：位于 `~/.cove/logs/`，也可在网页的「设置 › 日志」中查看。
