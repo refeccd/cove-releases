@@ -75,6 +75,8 @@ cove serve --uninstall
 rm -rf ~/.local/bin/cove ~/.local/share/cove
 ```
 
+提示有定时任务的会话时，这些会话进程不会自行退出，按提示运行 `kill` 结束它们。
+
 会话、分组和设置保存在 `~/.cove`，卸载、更新和重新安装均不修改该目录，不再需要时请手动删除。
 
 ## 命令
