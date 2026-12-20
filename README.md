@@ -56,14 +56,14 @@ Cove 仅支持 macOS，适用于 Apple 芯片和 Intel 处理器。
 
 更新时后台服务重新启动，页面断开数秒后自动重新连接。正在运行的会话不受影响，当前一轮结束后，下一条消息由新程序处理。更新中途失败时自动恢复原程序。
 
-Claude Code 同样可在「设置 › 维护」中更新，按本机的安装方式执行对应的更新命令（如 `claude update`）。
+Claude Code 的版本跟随 Cove：每个 Cove 版本配套一个 Claude Code 版本，后台服务自动把本机的 Claude Code 切到这个版本，并关掉它自己的自动更新（用官方安装程序或 npm 全局安装的）。Cove 更新后，Claude Code 随之换成新的配套版本。
 
 ## 回退到旧版本
 
-新版本出现问题时，可回退到指定版本，版本号见 Releases。最早可回退到 v0.32.0，更早的版本与现在的安装不兼容，安装脚本不予安装：
+新版本出现问题时，可回退到指定版本，版本号见 Releases：
 
 ```bash
-curl -fsSL https://github.com/refeccd/cove-releases/releases/latest/download/install.sh | COVE_RELEASE=v0.32.0 sh
+curl -fsSL https://github.com/refeccd/cove-releases/releases/latest/download/install.sh | COVE_RELEASE=v0.34.0 sh
 ```
 
 使用含 Node 运行时的安装包时，另加 `COVE_WITH_NODE=1`。回退后，网页提示有新版本时点击「更新」，即升级到最新版本。
